@@ -1,0 +1,139 @@
+/* Bi' Tur legal and support pages. Colours from apps/mobile/src/design/tokens.ts (light and dark themes). No web fonts. */
+:root {
+  --bg: #fff7ec;          /* paper */
+  --surface: #ffffff;
+  --surface-raised: #fbf1e2;
+  --line: #eadfcf;
+  --ink: #2b1b3f;
+  --muted: #6b5a7e;
+  --primary: #6a35d9;     /* plum */
+  --on-primary: #ffffff;
+  --accent: #ffb03a;      /* apricot */
+  --todo: #b3261e;
+  --radius: 16px;
+  --display: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17111f;        /* night */
+    --surface: #231a30;
+    --surface-raised: #2c2140;
+    --line: #3a2e4b;
+    --ink: #f6eeff;       /* moon */
+    --muted: #b3a6c4;
+    --primary: #a98bff;   /* plumLight */
+    --on-primary: #17111f;
+    --accent: #ffc05c;
+    --todo: #ff8fa3;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+a { color: var(--primary); text-underline-offset: 0.18em; }
+a:hover { color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+
+.skip { position: absolute; left: -999px; top: 0; }
+.skip:focus { left: 16px; top: 12px; background: var(--primary); color: var(--on-primary); padding: 8px 14px; border-radius: 999px; z-index: 10; }
+
+/* Header */
+header.site, main, footer.site { max-width: 46rem; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+header.site { padding-top: 20px; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 1.3rem; letter-spacing: 0.01em; }
+.brand .mark { width: 28px; height: 28px; color: var(--primary); }
+.langs { display: flex; gap: 4px; }
+.langs a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; padding: 6px 9px; border-radius: 999px; }
+.langs a[aria-current] { color: var(--on-primary); background: var(--primary); }
+.langs a:hover:not([aria-current]) { color: var(--ink); background: var(--surface); }
+.pages { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.pages a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+.pages a[aria-current] { color: var(--primary); }
+.pages a:hover { color: var(--ink); }
+
+/* Content */
+main { padding-top: 12px; padding-bottom: 32px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.25; }
+h1 { font-size: 2rem; font-weight: 800; margin: 24px 0 6px; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 36px 0 10px; }
+h3 { font-size: 1.05rem; font-weight: 700; margin: 24px 0 6px; color: var(--primary); }
+p, ul, ol { margin: 0 0 14px; }
+ul, ol { padding-left: 1.3em; }
+li { margin-bottom: 6px; }
+li::marker { color: var(--primary); }
+strong { font-weight: 700; }
+.updated { color: var(--muted); font-size: 0.92rem; margin-bottom: 22px; }
+.lead { font-size: 1.12rem; }
+.dim { color: var(--muted); }
+code, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; background: var(--surface); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; }
+
+/* Placeholder that must be replaced before publishing (README.md). */
+.todo { color: var(--todo); font-weight: 700; }
+
+.summary, .note { background: var(--surface); border-radius: var(--radius); padding: 18px 20px; margin: 20px 0; }
+.summary { border: 1px solid var(--line); }
+.summary h2 { margin-top: 0; font-size: 1.1rem; color: var(--primary); }
+.summary ul { margin-bottom: 0; }
+.note { border-left: 4px solid var(--accent); }
+.note p:last-child { margin-bottom: 0; }
+
+dl { margin: 0 0 16px; }
+dt { font-weight: 700; margin-top: 16px; }
+dd { margin: 4px 0 0; }
+dd p:last-child { margin-bottom: 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-weight: 700; }
+.table-wrap { overflow-x: auto; }
+
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps li { counter-increment: step; position: relative; padding: 12px 14px 12px 54px; background: var(--surface); border-radius: 12px; margin-bottom: 8px; }
+.steps li::before { content: counter(step); position: absolute; left: 14px; top: 11px; width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: var(--on-primary); font-weight: 800; font-family: var(--display); display: grid; place-items: center; font-size: 0.95rem; }
+
+details { background: var(--surface); border-radius: 12px; margin-bottom: 8px; }
+summary { cursor: pointer; padding: 14px 16px; font-weight: 700; list-style-position: inside; }
+summary::marker { color: var(--primary); }
+details[open] summary { border-bottom: 1px solid var(--line); }
+details > div { padding: 12px 16px 4px; }
+
+.cards { display: grid; gap: 12px; margin: 24px 0; padding: 0; list-style: none; }
+.cards li { margin: 0; }
+.cards a { display: block; background: var(--surface); border-radius: var(--radius); padding: 18px 20px; text-decoration: none; color: var(--ink); border: 1px solid var(--line); }
+.cards a:hover { border-color: var(--primary); background: var(--surface-raised); }
+.cards strong { display: block; font-family: var(--display); font-size: 1.15rem; color: var(--primary); margin-bottom: 4px; }
+.cards span { color: var(--muted); font-size: 0.97rem; }
+@media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
+
+.contact { font-size: 1.2rem; font-weight: 700; }
+
+main.index h1 { font-size: 2.4rem; margin-top: 32px; }
+
+footer.site { padding-top: 20px; padding-bottom: 36px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+footer.site p { margin: 0 0 6px; }
+
+main.not-found section { margin-bottom: 18px; }
+
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  a { color: #000; }
+  .langs, .pages, .skip, footer.site { display: none; }
+  .summary, .note, .steps li, details { background: none; border: 1px solid #999; }
+  h3, .summary h2, .cards strong { color: #000; }
+}
