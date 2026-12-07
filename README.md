@@ -55,6 +55,7 @@ Re-check them whenever the app changes; the pages must describe what the shipped
 | Statement | Source |
 | --- | --- |
 | Ads since 1.1: Google AdMob rewarded and interstitial ads, non-personalised only, no ATT prompt, none for Premium; no third-party analytics or crash reporting | 1.1 decision (2026-12-04): the store build sets `EXPO_PUBLIC_ADS_ENABLED=1` and real AdMob ids; `NON_PERSONALIZED_ADS_ONLY` and no ATT module (`apps/mobile/src/services/ads/config.ts`, `app.config.ts`); premium gets no ads (`services/ads/index.ts`). Production env sets no `EXPO_PUBLIC_POSTHOG_KEY` / `EXPO_PUBLIC_SENTRY_DSN` (`services/analytics`, `services/crash.ts`). Personalised ads, analytics or crash reporting require a policy update first. What Google's SDK collects: `docs/privacy/app-privacy-answers.md`. |
+| Ad measurement since 1.2: Meta SDK and TikTok Business SDK only after "İzin ver"; install, app open, level 5, purchases (product, price) with the IDFV; no IDFA | `docs/AD_ATTRIBUTION.md`, `apps/mobile/src/services/adAttribution` |
 | Rewarded ads give coins or a life | placements `coins` (`coins.ad_reward`, default 25) and `life` (`docs/contracts/levels.md` §8.4) |
 | Supabase project in Tokyo; RevenueCat and Expo in the US | `docs/MANUAL_STEPS.md` (Voxxo project, Tokyo); `supabase/functions/bitur-push-dispatch` (Expo push) |
 | Data categories, deletion and export | `docs/privacy/account-deletion-and-export.md`, `supabase/migrations/*` (`delete_account`, `export_my_data`) |
