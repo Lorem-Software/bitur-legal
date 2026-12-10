@@ -111,7 +111,10 @@ def render(lang: str, page: str, content: dict[str, str]) -> str:
         current = ' aria-current="page"' if target == page else ""
         nav_links.append(f'<a href="{rel(lang, path_for(lang, target))}"{current}>{ui["nav"][target]}</a>')
 
-    body = content["body"].replace("{{updated}}", f'<time datetime="{UPDATED_ISO}">').replace("{{/updated}}", "</time>")
+    # {{updated}} uses UPDATED_ISO; {{updated:YYYY-MM-DD}} gives a page its own date (a policy that
+    # changed while the terms did not).
+    body = re.sub(r"\{\{updated:(\d{4}-\d{2}-\d{2})\}\}", lambda m: f'<time datetime="{m.group(1)}">', content["body"])
+    body = body.replace("{{updated}}", f'<time datetime="{UPDATED_ISO}">').replace("{{/updated}}", "</time>")
     # Links inside content are written as {{link:privacy}} so they work from every folder.
     body = re.sub(r"\{\{link:([a-z-]+)\}\}", lambda m: rel(lang, path_for(lang, m.group(1))), body)
 
